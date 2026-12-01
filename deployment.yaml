@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+
+kind: Deployment
+
+metadata:
+  name: go-web-service
+
+spec:
+  replicas: 3
+  revisionHistoryLimit: 1  # или 2, если хотите хранить запас для отката
+  selector:
+    matchLabels:
+      app: go-web-service
+  template:
+    metadata:
+      labels:
+        app: go-web-service
+    spec:
+      containers:
+        - name: go-web-service
+          image: helix82/go-service:1.2
+          ports:
+          - containerPort: 8080
+          env:
+          - name: PORT
+            value: "8080"
+          - name: APP_MODE
+            value: "production"
